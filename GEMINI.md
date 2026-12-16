@@ -1,7 +1,15 @@
-# AI-regler for TestWebApk2
+# TestWebApk2 — Projektinstruktioner
 
-- **Sprog:** Alle svar, PR-beskrivelser, kommentarer og app-UI skal være på **dansk**. Brug kommatal med `,` og datoformatet `dd/mm tt:mm`.
-- **Versionsstyring:** Opdatér `kAppVersion` ved ændringer i appen. `BUILD_TAG` sættes automatisk af GitHub Actions (`yymmddx`).
-- **Sikkerhed:** Indsæt aldrig API-nøgler, secrets, tokens eller passwords i kildekoden. Supabase-værdier leveres via `--dart-define` fra GitHub Repository Secrets (`SUPABASE_URL` og `SUPABASE_ANON_KEY`).
-- **Database:** Kør aldrig automatiske SQL-migrationer eller ændringer i databasen. Eventuelle SQL-forslag dokumenteres og skal køres manuelt i Supabase SQL Editor før merge.
-- **GitHub Pages & APK:** Web-byg bruger `--base-href /TestWebApk2/` og publiceres til `gh-pages`. Release-APK bygges som `app-release.apk` og udgives via GitHub Actions.
+## Overblik
+- Appen er en videnskabelig lommeregner med portræt-layout til både Flutter Web (`gh-pages`) og Android APK (`TestWebApk2.apk`).
+- Historik synkroniseres mod Supabase-tabellen `public.testwebapk_beregninger`.
+
+## Android & GitHub Actions (`.github/workflows/build.yml`)
+- Brug altid Android v2 embedding og filnavnet `android/build.gradle` (undgå tastefejl som `build.cradle`).
+- `gradle-wrapper.properties` skal ligge under `android/gradle/wrapper/gradle-wrapper.properties`.
+- Hold versionerne for Gradle, Android Gradle Plugin (AGP) og Kotlin opdateret og kompatible med Flutter-sdk'en i workflowet.
+- Sørg for, at Android-ressourcer (`ic_launcher`, `LaunchTheme`, `NormalTheme` under `android/app/src/main/res/`) findes eller genereres inden `flutter build apk --release`.
+- Ved `HTTP 429` fra Maven Central under et build: prøv at køre workflowet igen, før du ændrer konfigurationen.
+
+## Arbejdsform
+- Gennemgå filstier, navne og versioner samlet før commit, så vi undgår unødige build-runder.
