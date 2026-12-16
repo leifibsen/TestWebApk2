@@ -49,7 +49,6 @@ jobs:
 
       - name: Build Flutter Web
         run: |
-          flutter create --platforms android .
           flutter build web --release --base-href "/TestWebApk2/" \
             --dart-define=SUPABASE_URL="${{ secrets.SUPABASE_URL }}" \
             --dart-define=SUPABASE_ANON_KEY="${{ secrets.SUPABASE_ANON_KEY }}" \
@@ -64,6 +63,7 @@ jobs:
 
       - name: Build Android APK
         run: |
+          flutter create --platforms android .
           flutter build apk --release \
             --dart-define=SUPABASE_URL="${{ secrets.SUPABASE_URL }}" \
             --dart-define=SUPABASE_ANON_KEY="${{ secrets.SUPABASE_ANON_KEY }}" \
